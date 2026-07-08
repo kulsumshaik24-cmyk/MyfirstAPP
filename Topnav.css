@@ -1,0 +1,35 @@
+.topnavdiv {
+    display: flex;
+    flex-wrap: wrap; /* Add this line to fix the overflow */
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    background-color: papayawhip;
+    padding: 15px;
+
+    border: 2px solid purple;
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+    width: 100%; 
+    box-sizing: border-box;
+}
+
+.Navlinkdiv {
+    border: 2px solid black;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: burlywood;
+}
+
+.topnavlink {
+    text-decoration: none;
+    color: rebeccapurple;
+    font-weight: bold;
+}
+
+
+.Navlinkdiv:hover {
+    background-color: plum;
+}

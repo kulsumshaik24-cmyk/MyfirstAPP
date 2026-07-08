@@ -1,0 +1,57 @@
+/* Center the form */
+form {
+    width: 200px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #f5deb3;
+    border: 2px solid purple;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Labels */
+form label {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4b0082;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+/* Input fields */
+form input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    border: 2px solid #800080;
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Input focus */
+form input:focus {
+    border-color: blue;
+    box-shadow: 0 0 5px blue;
+}
+
+/* Submit button */
+form button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #800080;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Hover effect */
+form button:hover {
+    background-color: #5a005a;
+}
