@@ -1,3 +1,4 @@
+import { useEffect,useState } from "react";
 function Render(){
     const products = [
     { id: 1, name: "Nike Shoes", price: 2999 },
@@ -17,53 +18,93 @@ function Render(){
     { id: 15, name: "Converse Sneakers", price: 2499 },
     { id: 16, name: "Converse Sneakers", price: 2499 }
   ];
+
+const [ddata,setDdata]=useState([])
+
+  useEffect(()=>{
+
+    fetch("http://localhost:3004/post1/getusers")
+    .then(res=>res.json())
+    .then(data=>setDdata(data))
+    .catch(err=>console.log(err))
+
+  },[])
+
+  useEffect(()=>{
+    console.log(ddata)
+  },[ddata])
+  
     return(
         <div>
+            <h1>List Rendering</h1>
             <ol>
                 {
                     products.map(
                         (product)=>(
-                            <li Key={product.id}>
+                            <li key={product.id}>
                                 {product.name}
-                                RS.{product.price}
+                                 RS.{product.price}
                             </li>
-                        )
+                        ) 
                     )
                 }
             </ol>
-           <h1>Table Rendering</h1>
+
+            <h1>Table Rendering </h1>
             <table border="1">
                 <tr>
                     <th>ID</th>
-                    <th>PRODUCT_NAME</th>
+                    <th>NAME</th>
                     <th>PRICE</th>
                 </tr>
 
                 {
                     products.map(
-                      (product)=>(
-                         <tr key={product.id}>
-                            <td>{product.id}</td>
-                            <td>{product.name}</td>
-                            <td>{product.price}</td>
-                         </tr>
-                                           
-                    )
+                       (product)=>(
+                            <tr key={product.id}>
+                                <td>{product.id}</td>
+                                <td>{product.name}</td>
+                                <td>{product.price}</td>
+                            </tr>
+    
+                       )
                     )
                 }
             </table>
-            <h1>Card</h1>
-            <div style={{
-                 "border":"2px solid red",
-                 "borderRadius":"10px",
-                 "height":"200px",
-                 "width":"200px",
-                 "backgroundColor":"AccentColor"
-            }}>
-                <h1> I am card </h1>
-            </div>
+
+
+
+                <h1>Card</h1>
+                <div style={{
+                    "border":"2px solid red",
+                    "borderRadius":"10px",
+                    "height":"200px",
+                    "width":"200px",
+                    "backgroundColor":"AccentColor"
+
+                }}>
+                    <h1> card </h1>
+                </div>
+
+                <h1>Dynamic Rendering</h1>
+
+                <h1>List Rendering</h1>
+                <ol>
+                    {
+                        ddata.map(
+                            (dd)=>(
+                                <li key={dd._id}>
+                                    {dd.name},
+                                    {dd.age},
+                                    {dd.email}
+                                </li>
+                            )
+                        )
+                    }
+                </ol>
+
         </div>
-    )
+    );
 }
 
 export default Render
